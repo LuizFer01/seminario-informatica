@@ -1,8 +1,23 @@
+/* Estilos do projeto "Seminário de Informática - IA" (Colégio Plano) */
+
+
 :root {
     --cor-fundo: #000000;
     --cor-texto: #ffffff;
-    --cor-primaria: #007bff; 
+    --cor-primaria: #28629f; 
+    --cor-primaria-clara: #6aa8e6; /* versão para textos pequenos: contraste maior no fundo preto */
     --cor-detalhe: rgba(255, 255, 255, 0.05);
+    --cor-vencedor: #4d9bf0;       /* número sorteado (mesmo azul do destaque no mapa) */
+}
+
+[hidden] { display: none !important; }
+.centro { text-align: center; }
+
+/* Fundo da tela inicial: trocado pelo JavaScript só com esta classe */
+.fundo-imagem {
+    background-image: url('background.webp');
+    background-size: cover;
+    background-position: center;
 }
 
 body {
@@ -19,7 +34,6 @@ body {
     transition: background 0.5s ease-in-out;
 }
 
-/* Classe aplicada via JS para as telas internas */
 .fundo-grade {
     background-image: linear-gradient(var(--cor-detalhe) 1px, transparent 1px),
                       linear-gradient(90deg, var(--cor-detalhe) 1px, transparent 1px);
@@ -29,7 +43,7 @@ body {
 .caixa-vidro {
     display: inline-block;
     padding: 30px 50px;
-    background: rgba(0, 0, 0, 0.6); /* Escureci um pouco para dar mais contraste com a imagem de fundo */
+    background: rgba(0, 0, 0, 0.6);
     backdrop-filter: blur(15px);
     -webkit-backdrop-filter: blur(15px);
     border: 1px solid rgba(255, 255, 255, 0.1);
@@ -53,23 +67,27 @@ body {
 
 @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
-.btn-voltar-composto {
+/* ESTRUTURA DE TOPO PARA TELA SOBRE */
+/* Barra do topo (botão Voltar + título), igual nas telas do End e do Sorteador */
+.topo-navegacao {
     position: absolute;
-    top: 25px;
-    left: 25px;
-    background: transparent;
-    border: none;
-    color: var(--cor-primaria);
-    cursor: pointer;
-    display: flex;
-    flex-direction: column;
+    top: 24px;
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+    width: calc(100% - 40px);
+    max-width: 1000px;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
     align-items: center;
-    z-index: 100;
-    transition: 0.3s;
 }
-.btn-voltar-composto .titulo-v { font-size: 1.2rem; font-weight: bold; letter-spacing: 2px; text-transform: uppercase; }
-.btn-voltar-composto .subtitulo-v { font-size: 0.7rem; color: white; opacity: 0.7; letter-spacing: 1px; margin-top: 5px; }
-.btn-voltar-composto:hover { transform: scale(1.05); }
+.topo-navegacao .badge-colegio { margin-bottom: 0; }
+.btn-voltar { justify-self: start; background: transparent; color: var(--cor-primaria-clara); border: 1px solid var(--cor-primaria); border-radius: 50px; padding: 8px 22px; font-size: 0.85rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; cursor: pointer; transition: 0.3s; }
+.btn-voltar:hover { background: var(--cor-primaria); color: white; }
+.tela.com-topo { padding-top: 90px; padding-bottom: 40px; }
+
+.badge-container { text-align: center; }
+
 
 .badge-colegio { 
     display: inline-block;
@@ -88,31 +106,185 @@ body {
 .titulo-destaque { font-size: 2.5rem; font-weight: 800; color: var(--cor-primaria); text-transform: uppercase; letter-spacing: 6px; text-shadow: 0 0 15px rgba(0, 123, 255, 0.6); }
 
 .grade-opcoes { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; width: 100%; max-width: 800px; }
-.card-opcao { border: 2px solid var(--cor-primaria); border-radius: 15px; padding: 30px; cursor: pointer; transition: 0.3s; background: rgba(0, 0, 0, 0.7); text-align: center; }
+/* Os cards agora são <button>: zera o estilo padrão do navegador */
+.card-opcao { font-family: inherit; color: var(--cor-texto); width: 100%; border: 2px solid var(--cor-primaria); border-radius: 15px; padding: 30px; cursor: pointer; transition: 0.3s; background: rgba(0, 0, 0, 0.7); text-align: center; }
 .card-opcao:hover { background: var(--cor-primaria); box-shadow: 0 0 30px var(--cor-primaria); transform: scale(1.05); }
 
-.container-chat { width: 100%; max-width: 850px; background: rgba(255, 255, 255, 0.05); border-radius: 15px; padding: 25px; border: 1px solid rgba(0, 123, 255, 0.3); box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
-.texto-ia { text-align: justify; line-height: 1.7; background: rgba(255, 255, 255, 0.07); padding: 25px; border-radius: 10px; border-left: 6px solid var(--cor-primaria); font-size: 1.05rem; margin-bottom: 10px; min-height: 120px; }
+.container-chat { width: 100%; max-width: 1000px; min-height: calc(100vh - 170px); box-sizing: border-box; background: rgba(255, 255, 255, 0.05); border-radius: 15px; padding: 25px; border: 1px solid rgba(0, 123, 255, 0.3); box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+.texto-ia { text-align: left; line-height: 1.7; background: rgba(255, 255, 255, 0.07); padding: 25px; border-radius: 10px; border-left: 6px solid var(--cor-primaria); font-size: 1.05rem; margin-bottom: 10px; min-height: 34vh; }
 
 .area-pergunta { display: flex; gap: 10px; margin-top: 20px; }
 input[type="text"] { flex: 1; background: rgba(255, 255, 255, 0.1); border: 1px solid var(--cor-primaria); border-radius: 5px; padding: 12px; color: white; outline: none; font-size: 1rem; }
 
 .btn-enviar { background: var(--cor-primaria); color: white; border: none; padding: 0 25px; border-radius: 5px; cursor: pointer; font-weight: bold; transition: 0.3s; }
-.btn-nova-pergunta { background: transparent; color: #aaa; border: 1px solid #555; padding: 8px 20px; border-radius: 5px; cursor: pointer; font-size: 0.8rem; margin-top: 10px; transition: 0.3s; display: none; }
+.btn-nova-pergunta { background: transparent; color: #aaa; border: 1px solid #555; padding: 8px 20px; border-radius: 5px; cursor: pointer; font-size: 0.8rem; margin-top: 10px; transition: 0.3s; }
 .btn-nova-pergunta:hover { color: white; border-color: white; }
 
 .layout-sorteio { display: flex; align-items: center; gap: 40px; width: 100%; justify-content: center; }
-.barra-lateral { width: 12px; height: 400px; background-color: var(--cor-primaria); box-shadow: 0 0 15px var(--cor-primaria); flex-shrink: 0; }
-.number-box { font-size: 15rem; font-weight: 900; line-height: 0.9; margin: 20px 0; text-shadow: 0 0 30px rgba(255, 255, 255, 0.1); }
-.status-msg { font-family: 'Courier New', monospace; opacity: 0.6; height: 20px; margin-bottom: 20px; font-size: 0.9rem; }
+.barra-lateral { width: 12px; height: 62vh; min-height: 420px; background-color: var(--cor-primaria); box-shadow: 0 0 15px var(--cor-primaria); flex-shrink: 0; }
+.number-box { font-size: 15rem; font-weight: 900; line-height: 0.9; margin: 20px 0; font-variant-numeric: tabular-nums; font-family: "Segoe UI", Roboto, "Courier New", monospace; width: 3.2ch; margin-left: auto; margin-right: auto; text-align: center; text-shadow: 0 0 30px rgba(255, 255, 255, 0.1); }
+.status-msg { text-align: center; font-family: 'Courier New', monospace; opacity: 0.6; height: 40px; margin-bottom: 20px; font-size: 0.9rem; }
 .area-botoes { display: flex; flex-direction: column; gap: 15px; align-items: center; }
-.btn-acao { background: transparent; color: var(--cor-primaria); border: 2px solid var(--cor-primaria); padding: 15px 45px; font-size: 1.1rem; font-weight: bold; text-transform: uppercase; cursor: pointer; border-radius: 4px; transition: 0.3s; }
+.btn-acao { background: transparent; color: var(--cor-primaria-clara); border: 2px solid var(--cor-primaria); padding: 15px 45px; font-size: 1.1rem; font-weight: bold; text-transform: uppercase; cursor: pointer; border-radius: 4px; transition: 0.3s; }
 .btn-acao:hover { background: var(--cor-primaria); color: white; }
 .btn-reiniciar { background: transparent; color: #ff4d4d; border: 1px solid #ff4d4d; padding: 8px 25px; font-size: 0.8rem; text-transform: uppercase; cursor: pointer; border-radius: 4px; opacity: 0.8; }
 
+/* AJUSTES PARA CELULAR */
 @media (max-width: 768px) {
+    .topo-navegacao {
+        position: static;
+        grid-template-columns: 1fr;
+        justify-items: center;
+        gap: 12px;
+        margin-bottom: 16px;
+        width: 100%;
+    }
+    .topo-espaco { display: none; }
+    .btn-voltar { justify-self: center; }
+    .tela.com-topo { justify-content: flex-start; padding-top: 20px; }
+    .badge-colegio { font-size: 0.8rem; text-align: center; }
     .grade-opcoes { grid-template-columns: 1fr; }
-    .layout-sorteio { flex-direction: column; gap: 20px; }
-    .barra-lateral { width: 80%; height: 6px; }
+    .layout-sorteio { flex-direction: column; gap: 20px; min-height: 0; }
+    .barra-lateral { width: 80%; height: 6px; min-height: 0; }
     .number-box { font-size: 8rem; }
+    .titulo-destaque { font-size: 1.8rem; letter-spacing: 3px; }
+    .container-chat { min-height: 0; }
 }
+
+/* ---------- Ajustes adicionados na revisão ---------- */
+
+/* Elementos que antes usavam estilo inline no HTML */
+.campo-fontes { font-size: 0.75rem; opacity: 0.5; margin-bottom: 5px; min-height: 15px; }
+.sorteio-seminario { font-size: 0.9rem; text-transform: uppercase; letter-spacing: 2px; margin: 0; opacity: 0.8; font-weight: normal; }
+.sorteio-tema { font-size: 1.6rem; font-weight: 800; color: var(--cor-primaria); text-transform: uppercase; letter-spacing: 4px; }
+
+/* Sugestões de perguntas no assistente End */
+.sugestoes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 15px; }
+.chip { background: transparent; color: #cfd8e3; border: 1px solid var(--cor-primaria); border-radius: 50px; padding: 6px 14px; font-size: 0.8rem; cursor: pointer; transition: 0.3s; }
+.chip:hover { background: var(--cor-primaria); color: white; }
+
+/* Histórico do sorteador */
+.historico { max-width: 420px; margin: 28px auto 0; font-family: 'Courier New', monospace; font-size: 0.85rem; opacity: 0.7; line-height: 1.6; word-break: break-word; }
+
+/* Botão desabilitado durante o sorteio */
+.btn-acao:disabled { opacity: 0.4; cursor: not-allowed; }
+.btn-acao:disabled:hover { background: transparent; color: var(--cor-primaria-clara); }
+.btn-reiniciar:disabled { opacity: 0.4; cursor: not-allowed; }
+.number-box.vencedor { color: var(--cor-vencedor); }
+
+/* Acessibilidade: foco visível para navegação por teclado */
+button:focus-visible, input:focus-visible, .card-opcao:focus-visible, .chip:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 3px;
+}
+
+/* Respeita quem prefere menos animação */
+@media (prefers-reduced-motion: reduce) {
+    .ativa { animation: none; }
+    * { transition: none !important; }
+}
+
+/* Coluna central do sorteador com largura fixa: as barras laterais não se mexem durante a contagem */
+.coluna-sorteio { text-align: center; width: min(760px, 100%); flex: 0 0 auto; }
+.layout-sorteio { min-height: 62vh; }
+.number-box { overflow: hidden; }
+
+/* Respostas do End */
+.resposta-titulo { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 2px; color: var(--cor-primaria-clara); font-weight: 700; margin-bottom: 10px; }
+.resposta-resumo { font-size: 1.1rem; }
+.resposta-detalhes { margin-top: 14px; }
+.resposta-detalhes summary, .lista-temas summary { cursor: pointer; color: var(--cor-primaria-clara); font-weight: 700; font-size: 0.9rem; }
+.resposta-detalhes-corpo { margin-top: 10px; font-size: 0.98rem; opacity: 0.95; }
+.resposta-detalhes-corpo ul, .resposta-detalhes-corpo ol { padding-left: 22px; margin: 8px 0; }
+.resposta-detalhes-corpo li { margin-bottom: 6px; }
+.resposta-aviso { margin-top: 14px; font-size: 0.88rem; padding: 10px 14px; border-left: 4px solid #d9a441; background: rgba(217, 164, 65, 0.1); border-radius: 4px; }
+.campo-fontes { font-size: 0.8rem; opacity: 1; margin: 10px 0 5px; }
+.fontes-titulo { opacity: 0.7; margin-bottom: 4px; }
+.campo-fontes ul { margin: 4px 0 0; padding-left: 20px; }
+.campo-fontes a { color: var(--cor-primaria-clara); word-break: break-word; }
+.lista-temas { margin-top: 18px; }
+.tema-grupo { margin-top: 12px; }
+.tema-grupo-nome { font-size: 0.75rem; letter-spacing: 1.5px; text-transform: uppercase; opacity: 0.6; margin-bottom: 6px; }
+.tema-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.resposta-resumo, .resposta-detalhes-corpo { text-align: left; }
+summary:focus-visible, a:focus-visible { outline: 2px solid #ffffff; outline-offset: 3px; }
+
+/* Campo de pergunta não estoura a caixa em telas estreitas */
+.area-pergunta input[type="text"] { min-width: 0; }
+.btn-enviar { flex-shrink: 0; padding: 12px 20px; }
+
+/* ---------- Novidades da versão 3 ---------- */
+
+/* Botões da resposta lado a lado */
+.acoes-resposta { display: flex; flex-wrap: wrap; gap: 10px; }
+.acoes-resposta .btn-nova-pergunta { margin-top: 10px; }
+
+/* Sugestões: poucas, com botões para trocar */
+.btn-trocar { background: transparent; color: var(--cor-primaria-clara); border: 1px dashed var(--cor-primaria); border-radius: 50px; padding: 6px 14px; font-size: 0.8rem; cursor: pointer; transition: 0.3s; }
+.btn-trocar:hover { background: var(--cor-primaria); color: white; border-style: solid; }
+.btn-trocar:focus-visible { outline: 2px solid #ffffff; outline-offset: 3px; }
+
+
+/* Entrada suave da resposta */
+@keyframes entrarResposta { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.texto-ia.animar > * { animation: entrarResposta 0.5s ease both; }
+.texto-ia.animar > *:nth-child(2) { animation-delay: 0.08s; }
+.texto-ia.animar > *:nth-child(3) { animation-delay: 0.16s; }
+.texto-ia.animar > *:nth-child(4) { animation-delay: 0.24s; }
+
+/* Tela inicial: ícones, brilho no título e faixa de números */
+.titulo-destaque { position: relative; display: inline-block; animation: revelarTitulo 1.6s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes revelarTitulo {
+    from { letter-spacing: 16px; opacity: 0; filter: blur(6px); }
+    to   { letter-spacing: 6px;  opacity: 1; filter: blur(0); }
+}
+/* Linha de luz sob o título: só ela se move, o título mantém o azul original */
+.titulo-destaque::after { content: ""; position: absolute; left: 0; right: 0; bottom: -10px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, transparent 0%, rgba(40,98,159,0.15) 20%, rgba(106,168,230,0.9) 50%, rgba(40,98,159,0.15) 80%, transparent 100%); background-size: 200% 100%; animation: linhaLuz 5s ease-in-out 1.6s infinite; }
+@keyframes linhaLuz { 0% { background-position: 100% 0; } 100% { background-position: -100% 0; } }
+.icone-card { width: 38px; height: 38px; color: var(--cor-primaria-clara); margin-bottom: 8px; transition: 0.3s; }
+.card-opcao:hover .icone-card { color: white; transform: scale(1.12) rotate(-4deg); }
+.card-titulo { display: block; font-size: 1.5rem; font-weight: bold; margin: 0 0 6px; }
+.card-texto { display: block; opacity: 0.85; }
+.grade-opcoes .card-opcao { animation: entrarResposta 0.7s ease both; }
+.grade-opcoes .card-opcao:nth-child(2) { animation-delay: 0.15s; }
+
+.faixa-numeros { display: flex; gap: 14px; margin-top: 26px; flex-wrap: wrap; justify-content: center; animation: entrarResposta 0.8s ease 0.3s both; }
+.numero-item { background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 14px; padding: 12px 26px; display: flex; flex-direction: column; align-items: center; min-width: 110px; }
+.numero-valor { font-size: 1.9rem; font-weight: 800; color: var(--cor-primaria-clara); font-variant-numeric: tabular-nums; line-height: 1.1; }
+.numero-rotulo { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1.5px; opacity: 0.8; margin-top: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+    .titulo-destaque, .titulo-destaque::after, .grade-opcoes .card-opcao, .faixa-numeros, .texto-ia.animar > * { animation: none !important; }
+}
+
+/* ---------- Versão 4 ---------- */
+
+/* Mobile: título menor, e a linha de luz acompanha */
+@media (max-width: 768px) { .titulo-destaque { letter-spacing: 3px; } }
+@keyframes revelarTituloMobile { from { letter-spacing: 9px; opacity: 0; filter: blur(6px); } to { letter-spacing: 3px; opacity: 1; filter: blur(0); } }
+@media (max-width: 768px) { .titulo-destaque { animation-name: revelarTituloMobile; } }
+
+/* End: chips, depois botões, depois lista de temas */
+.sugestoes { margin-top: 18px; }
+.linha-botoes-sugestao { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+
+/* Rodapé (inserido em cada tela) */
+.rodape { margin-top: auto; padding: 26px 16px 4px; text-align: center; font-size: 0.8rem; line-height: 1.7; color: rgba(255,255,255,0.78); text-shadow: 0 1px 6px #000; width: 100%; box-sizing: border-box; }
+.rodape-linha strong { color: var(--cor-primaria-clara); font-weight: 700; }
+.rodape-nota { margin-top: 6px; font-size: 0.74rem; opacity: 0.75; max-width: 620px; margin-left: auto; margin-right: auto; }
+.rodape::before { content: ""; display: block; width: 60px; height: 1px; background: rgba(106,168,230,0.6); margin: 0 auto 14px; }
+
+/* Sorteador: mapa dos 200 números */
+.mapa-numeros { display: grid; grid-template-columns: repeat(25, 1fr); gap: 4px; width: min(450px, 100%); margin: 40px auto 0; }
+.mapa-numeros i { aspect-ratio: 1; border-radius: 3px; background: rgba(255,255,255,0.08); transition: background 0.25s, box-shadow 0.25s; }
+.mapa-numeros i.varrendo { background: rgba(106,168,230,0.75); }
+.mapa-numeros i.sorteado { background: var(--cor-primaria); }
+.mapa-numeros i.destaque { background: #4d9bf0; animation: pulsoCelula 1.8s ease-out 2; }
+@keyframes pulsoCelula {
+    0%   { box-shadow: 0 0 0 0 rgba(77,155,240,0.9); transform: scale(1); }
+    40%  { transform: scale(1.7); }
+    100% { box-shadow: 0 0 0 14px rgba(77,155,240,0); transform: scale(1); }
+}
+.number-box.pop { animation: popNumero 0.7s cubic-bezier(.2,.9,.3,1.3) both; }
+@keyframes popNumero { 0% { transform: scale(0.88); opacity: 0.6; } 60% { transform: scale(1.05); opacity: 1; } 100% { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .mapa-numeros i.destaque, .number-box.pop { animation: none !important; } }
