@@ -238,7 +238,7 @@ function formatarNumero(n) {
 }
 
 function atualizarHistorico() {
-    const lista = [...jaSorteados].map(formatarNumero).join(' · ');
+    const lista = [...jaSorteados].map(formatarNumero).join(' | ');
     document.getElementById('historico').textContent = lista ? 'Já sorteados: ' + lista : '';
 }
 
